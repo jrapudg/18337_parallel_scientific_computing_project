@@ -1,0 +1,57 @@
+# ==============================================================================
+# PROJECT SPECIFIC (JAX, Jupyter, Julia)
+# ==============================================================================
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# JAX / XLA Cache files
+notebooks/jax_cache/
+
+# Julia specific (if using environments)
+Manifest.toml
+# Note: Keep Project.toml to track dependencies
+# If you want to ignore compiled Julia binaries:
+*.jl.cov
+*.jl.mem
+
+# ==============================================================================
+# OPERATING SYSTEMS
+# ==============================================================================
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+
+# Files that might be created on a manual merge
+*.orig
+
+# Files that might be created by the Finder
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+### Linux ###
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+*.desktop
+
+# ==============================================================================
+# GENERAL PYTHON (Just in case)
+# ==============================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+env/

@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "parallel_control"
+version = "0.1.0"
+description = "Parallel control / LQT utilities and CuDSS benchmarks"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.11.0",
+    "matplotlib>=3.8.0",
+    "jax>=0.4.28",
+    "clarabel>=0.9.0",
+]
+
+[project.optional-dependencies]
+# Legacy TensorFlow paths used by parallel_control/lqt_tf.py and notebooks/cudss_lqt_benchmark.ipynb.
+tf = [
+    "tensorflow>=2.16.0",
+    "tensorflow-probability>=0.24.0",
+]
+
+# JAX with CUDA 12 (pulls in cuda12-pip wheels).
+jax-cuda12 = [
+    "jax[cuda12]>=0.4.28",
+]
+
+# CuPy + nvmath-python bindings for cuDSS, CUDA 12.x.
+gpu-cuda12 = [
+    "cupy-cuda12x>=13.0.0",
+    "nvmath-python[cu12]>=0.2.0",
+]
+
+# Convenience: notebooks / Jupyter.
+jupyter = [
+    "jupyterlab>=4.0.0",
+    "ipykernel>=6.0.0",
+]
+
+# Everything for a fully-loaded GPU dev box.
+all-cuda12 = [
+    "parallel_control[tf,jax-cuda12,gpu-cuda12,jupyter]",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["parallel_control*"]

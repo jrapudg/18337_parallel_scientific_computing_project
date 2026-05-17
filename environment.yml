@@ -1,0 +1,32 @@
+# Conda environment for PAS_cudss.
+#
+# Usage:
+#   conda env create -f environment.yml
+#   conda activate pas
+#   pip install -e .                       # install this package
+#
+# For GPU (CUDA 12), additionally:
+#   pip install -e ".[jax-cuda12,gpu-cuda12]"
+#   # or:  pip install -r requirements-gpu.txt
+#
+# Notes:
+#   * Python 3.12 is the default; bump if a wheel you need is unavailable.
+#   * JAX, CuPy and nvmath-python install via pip (their cu12 wheels bundle
+#     the CUDA runtime), so we don't pull cudatoolkit through conda.
+#   * Use --solver=libmamba if conda's classic solver is slow:
+#       conda env create --solver=libmamba -f environment.yml
+
+name: pas
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy>=1.26
+  - scipy>=1.11
+  - matplotlib>=3.8
+  - jupyterlab
+  - ipykernel
+  - pip:
+      - jax>=0.4.28
+      - clarabel>=0.9.0

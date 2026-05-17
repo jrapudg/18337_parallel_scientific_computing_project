@@ -1,0 +1,21 @@
+# Core (CPU-only) requirements for the PAS_cudss Python code.
+#
+# This is the minimum needed to run:
+#   - python/random_linear_system.py   (problem generator)
+#   - python/kkt_cudss_solve.py        (Clarabel reference solve only;
+#                                       the CuDSS path needs requirements-gpu.txt)
+#   - python/kkt_riccati_solve.py      (JAX Riccati solver, CPU)
+#   - python/riccati_jax.py            (JAX Riccati primitives, CPU)
+#   - python/bench_cudss_vs_clarabel.py (Clarabel rows; CuDSS rows skip cleanly)
+#   - python/bench_riccati_cpu_gpu.py   (CPU rows; GPU rows skip cleanly)
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# For GPU support, also install requirements-gpu.txt (or pyproject extras).
+
+numpy>=1.26.0
+scipy>=1.11.0
+matplotlib>=3.8.0
+jax>=0.4.28
+clarabel>=0.9.0

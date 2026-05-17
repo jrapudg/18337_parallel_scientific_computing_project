@@ -1,0 +1,22 @@
+# GPU stack (CUDA 12.x). Install on top of requirements.txt:
+#
+#   pip install -r requirements.txt
+#   pip install -r requirements-gpu.txt
+#
+# Prerequisites on the host:
+#   - NVIDIA driver new enough for CUDA 12.x
+#   - Tested on Linux with CUDA 12.x. JAX, CuPy and nvmath-python all bundle
+#     the CUDA runtime libraries via their cu12 wheels, so no system-wide
+#     CUDA toolkit install is strictly required.
+#
+# What this brings in:
+#   - jax[cuda12]            : JAX with the CUDA 12 plugin (for tvlqr_gpu /
+#                              rollout_gpu in python/riccati_jax.py).
+#   - cupy-cuda12x           : CuPy on CUDA 12.x (host<->device transfers in
+#                              python/kkt_cudss_solve.py).
+#   - nvmath-python[cu12]    : Python bindings for cuDSS (cudss.execute,
+#                              MatrixType.SYMMETRIC, etc.).
+
+jax[cuda12]>=0.4.28
+cupy-cuda12x>=13.0.0
+nvmath-python[cu12]>=0.2.0
