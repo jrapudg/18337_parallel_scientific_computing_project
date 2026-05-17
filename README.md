@@ -8,8 +8,8 @@ Clarabel and a JAX Riccati solver (sequential + Sarkka–Hassan parallel scan).
 Clone the repository:
 
 ```bash
-git clone git@github.com:jrapudg/PAS_cudss.git
-cd PAS_cudss
+git clone git@github.com:jrapudg/18337_parallel_scientific_computing_project.git
+cd 18337_parallel_scientific_computing_project
 ```
 
 ### 1. CPU-only environment (Clarabel + JAX-CPU + Riccati)
@@ -65,13 +65,6 @@ python -m python.bench_riccati_cpu_gpu    --nx 60 --nu 12 --N 100 --n-iter 50
 pip install -e ".[tf]"                       # TensorFlow paths in parallel_control/
 pip install -e ".[jupyter]"                  # JupyterLab + ipykernel
 pip install -e ".[all-cuda12]"               # everything (TF + JAX/GPU + CuDSS + Jupyter)
-```
-
-To register the env as a Jupyter kernel:
-
-```bash
-python -m ipykernel install --user --name pas --display-name "Python (pas)"
-jupyter lab notebooks/
 ```
 
 ### 4. Julia benchmark (parallel Riccati via PAS scan)
@@ -411,8 +404,6 @@ python/
   benchmark_console_horizon_constrained.py  # constrained horizon sweep
   benchmark_all.py                      # runs all four console benchmarks in sequence
 
-parallel_control/             # legacy / TensorFlow + JAX research code
-notebooks/                    # benchmark notebooks
 julia/
   random_linear_system.jl     # MPC QP generator + Clarabel reference (Julia)
   pas/
@@ -440,10 +431,6 @@ tests/                        # test suite
 | `requirements-gpu.txt` | extra pip list for CUDA 12 stack |
 | `Project.toml` / `Manifest.toml` | Julia env for `julia/` |
 
-## Notebooks
-
-- `notebooks/linear_demo.ipynb`
-- `notebooks/cudss_lqt_benchmark.ipynb`
 
 ## Troubleshooting
 
